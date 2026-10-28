@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SunaSite</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/layout.js" defer></script>
+  <link href="https://fonts.cdnfonts.com/css/press-start-2p" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+  <style>
+    /* Custom cursor */
+    #custom-cursor {
+      position: fixed;
+      width: 25px;
+      height: 25px;
+      background: gold;
+      clip-path: polygon(
+        50% 0%, 61% 35%, 98% 35%, 68% 57%,
+        79% 91%, 50% 70%, 21% 91%, 32% 57%,
+        2% 35%, 39% 35%
+      );
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%) rotate(0deg);
+      animation: twinkle 1s infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); opacity: 1; }
+      50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.2); opacity: 0.8; }
+      100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); opacity: 1; }
+    }
+
+    /* Global font & body */
+    body {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: #4b0000;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 { color: #ffffff; margin: 0.5rem 0; }
+    h2, h3, h4, h5, h6 { color: #4b0000; margin: 0.5rem 0; }
+
+    p, li, input, textarea, a {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.9rem;
+      color: #4b0000;
+    }
+    a:hover { color: #ff69b4; }
+
+    /* Buttons */
+    button, .buttons button {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.85rem;
+      background: #ffb6c1;
+      color: #4b0000;
+      border: 2px solid #ff69b4;
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    button:hover, .buttons button:hover {
+      transform: scale(1.1);
+      box-shadow: 2px 2px 0 #4b0000;
+      background: #ff69b4;
+    }
+
+    /* Main content containers */
+    main { padding: 1rem 2rem; }
+
+    .guestbook-container {
+      background: #ffe4ea;
+      border: 3px solid #8b0000;
+      box-shadow: 4px 4px 0 #4b0000;
+      border-radius: 12px;
+      padding: 1rem;
+      max-width: 700px;
+      margin: 1rem auto;
+    }
+    .guestbook-form { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+    .guestbook-form input, .guestbook-form textarea {
+      font-family: 'VT323', monospace;
+      font-size: 16px;
+      padding: 0.5rem;
+      border: 2px solid #8b0000;
+      border-radius: 8px;
+      outline: none;
+      resize: vertical;
+    }
+    .guestbook-form button { background: #ffb6c1; border: 2px solid #8b0000; border-radius: 6px; }
+    .guestbook-form button:hover { background: #8b004b; color: #fff; }
+
+    .guestbook-message {
+      background: #fff0f5;
+      border: 2px solid #8b0000;
+      border-radius: 10px;
+      box-shadow: 2px 2px 0 #4b0000;
+      padding: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .guestbook-message .author { font-weight: bold; color: #8b0000; }
+    .guestbook-message .time { font-size: 0.7rem; color: #4b0000; }
+    .guestbook-message .text { font-family: 'VT323', monospace; font-size: 16px; }
+
+    /* Sidebar right uniform */
+    .sidebar.right .widget {
+      border: 2px dashed #8b004b;
+      border-radius: 6px;
+      padding: 0.5rem;
+      margin-bottom: 0.7rem;
+      background: #fbced4;
+      font-family: 'Press Start 2P', cursive;
+    }
+    .sidebar.right .widget h4 {
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+      font-weight: bold;
+      text-align: center;
+    }
+    .sidebar.right .widget p { font-size: 0.7rem; margin: 0.2rem 0; }
+
+    /* Pixel counter */
+    .pixel-counter { display: flex; justify-content: center; gap: 4px; margin-bottom: 4px; }
+    .pixel-box {
+      width: 24px;
+      height: 32px;
+      background: #ffb6c1;
+      color: #8b004b;
+      font-family: 'Press Start 2P', cursive;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      border: 2px solid #8b004b;
+      border-radius: 4px;
+      box-shadow: 1px 1px 0 #4b0000;
+      image-rendering: pixelated;
+    }
+
+    footer p { text-align: center; color: #ffffff; font-family: 'Press Start 2P', cursive; margin: 1rem 0; }
+
+   /* Page-Specific Enhancements */
+.activities {
+  text-align: center;
+  color: #4b0000;
+  background: linear-gradient(180deg, #ffdce1 0%, #fff0f5 50%, #ffe6ea 100%);
+  min-height: 100vh;
+  padding: 3rem 2rem;
+  animation: fadeIn 1s ease-in;
+  font-family: 'Press Start 2P', cursive;
+}
+
+.page-title {
+  font-size: 2rem;
+  background: linear-gradient(90deg, #ff69b4, #ffb6c1);
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1.2rem;
+  text-shadow: 2px 2px #8b0000;
+}
+
+.subtitle {
+  color: #8b0000;
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: start;
+}
+
+/* Activity Cards */
+.activity-card {
+  background: #fff0f5;
+  border: 3px solid #8b0000;
+  box-shadow: 4px 4px 0 #4b0000;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.activity-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 5px 5px 0 #8b004b;
+  background: #ffb6c1;
+}
+
+/* Header inside each card */
+.activity-header {
+  font-size: 1rem;
+  color: #8b0000;
+  margin-bottom: 0.8rem;
+  text-shadow: 1px 1px 0 #ffb6c1;
+}
+
+/* Body text */
+.activity-body p {
+  color: #4b0000;
+  line-height: 1.5;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+}
+
+/* Status tags */
+.status-tag {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  font-size: 0.6rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-family: 'Press Start 2P', cursive;
+  box-shadow: 2px 2px 0 #4b0000;
+}
+
+.live {
+  background: #ff69b4;
+  border: 2px solid #8b0000;
+}
+
+.dev {
+  background: #ffb6c1;
+  border: 2px solid #8b0000;
+  color: #4b0000;
+}
+
+.mic {
+  background: #ff85a2;
+  border: 2px solid #8b0000;
+}
+
+.community {
+  background: #ffc0cb;
+  border: 2px solid #8b0000;
+  color: #4b0000;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Hide all submenus by default */
+.sidebar.left .submenu {
+  display: none;
+  list-style: none;
+  padding-left: 0.8rem;
+  margin: 0.4rem 0;
+}
+
+/* Show submenu when parent has 'open' */
+.sidebar.left .dropdown.open > .submenu {
+  display: block;
+}
+
+/* Optional: style submenu links */
+.sidebar.left .submenu li a {
+  display: block;
+  padding: 0.3rem 0;
+  color: #4b0000;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.sidebar.left .submenu li a:hover {
+  color: #ff69b4;
+}
+
+  </style>
+</head>
+
+<body>
+  <div id="custom-cursor"></div>
+
+  <header>
+    <h1>🌙 SunaSite 🌙</h1>
+  </header>
+
+  <div class="container">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar left">
+      <nav class="menu">
+        <ul>
+          <li><a href="../index.html">🏠 Home</a></li>
+          <li class="dropdown">
+            <a href="#">💖 About ▾</a>
+            <ul class="submenu">
+              <li><a href="../about/about-me.html">About Me</a></li>
+              <li><a href="../about/about-site.html">About the Site</a></li>
+              <li><a href="../about/guestbook.html">Guestbook</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="#">🌟 Unique Me ▾</a>
+            <ul class="submenu">
+              <li><a href="../unique-me/working-on.html">What I’m Working On</a></li>
+              <li><a href="../unique-me/favorites.html">Favorites</a></li>
+              <li><a href="../unique-me/fun-facts.html">Fun Facts</a></li>
+              <li><a href="../unique-me/featured.html">Features</a></li>
+              <li><a href="../unique-me/clubs.html">Clubs I’m In</a></li>
+              <li><a href="../unique-me/current-activities.html">Current Activities</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="#">🎨 Creations ▾</a>
+            <ul class="submenu">
+              <li><a href="../creations/project.html">Project</a></li>
+              <li><a href="../creations/playlist.html">Playlist</a></li>
+              <li><a href="../creations/writing.html">Writing</a></li>
+              <li><a href="../creations/vinyls.html">Vinyls</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+     
+<main class="main-section activities">
+    <h1 class="page-title">🎬 Currently In Progress</h1>
+    <p class="subtitle">Here’s what I’m pouring my time and creativity into right now — mixing innovation, compassion, and growth.</p>
+
+    <div class="activity-grid">
+      <div class="activity-card">
+        <div class="activity-header">🧴 PURVedic Soap Kitchen</div>
+        <div class="activity-body">
+          <p>My small business blends creativity and wellness through handmade, Ayurvedic-inspired soaps and body butters. I handle everything from product design to branding, and I’m working on a <em>stacked body butter collection box</em> that’s both aesthetic and eco-friendly.</p>
+        </div>
+        <div class="status-tag live">LIVE</div>
+      </div>
+
+      <div class="activity-card">
+        <div class="activity-header">🧠 Science Research & Fairs</div>
+        <div class="activity-body">
+          <p>I’m refining <strong>ArtiVision</strong> — my assistive technology project that enhances independence for visually challenged individuals. I’m now working on adding spatial and object recognition features to help users navigate with even greater confidence.</p>
+        </div>
+        <div class="status-tag dev">DEVELOPING</div>
+      </div>
+
+      <div class="activity-card">
+        <div class="activity-header">💬 Debate, Model UN & Mock Trial</div>
+        <div class="activity-body">
+          <p>Through these events, I’ve been strengthening my critical thinking and argumentation. I love crafting perspectives, defending ideas, and understanding complex issues — all while improving the clarity and confidence in how I speak.</p>
+        </div>
+        <div class="status-tag mic">IN SESSION</div>
+      </div>
+
+      <div class="activity-card">
+        <div class="activity-header">🌍 My Wish for My Community</div>
+        <div class="activity-body">
+          <p>As <strong>Director of Events & Volunteers</strong>, I help lead initiatives that reduce geriatric isolation and spread kindness. From thank-you card drives for veterans to hands-on volunteering, this work keeps me grounded and connected to my community.</p>
+        </div>
+        <div class="status-tag community">ACTIVE</div>
+      </div>
+    </div>
+  </main>
+
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="sidebar right">
+      <div class="widget">
+        <h4>✨ Quote of the Day ✨</h4>
+        <p>"Stay soft, the world needs your light."</p>
+      </div>
+      <div class="widget hits-visitors">
+        <h4>Your Clicks</h4>
+        <div id="pixel-counter" class="pixel-counter">
+          <span class="pixel-box">0</span>
+          <span class="pixel-box">0</span>
+          <span class="pixel-box">0</span>
+          <span class="pixel-box">0</span>
+          <span class="pixel-box">0</span>
+          <span class="pixel-box">0</span>
+        </div>
+      </div>
+      <div class="widget clock">
+        <h4>⏰ Local Time (PST)</h4>
+        <p id="arizona-time">--:--:--</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p>Made with love + pixels by Suhana</p>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById("custom-cursor");
+    document.addEventListener("mousemove", e => {
+      cursor.style.left = e.clientX + "px";
+      cursor.style.top = e.clientY + "px";
+    });
+    
+
+    document.addEventListener("DOMContentLoaded", function() {
+  const menu = document.querySelector('.sidebar.left .menu');
+  if (menu) {
+    menu.querySelectorAll('.dropdown > a').forEach(drop => {
+      drop.addEventListener('click', function(e) {
+        e.preventDefault();
+        const parent = this.parentElement;
+        menu.querySelectorAll('.dropdown').forEach(d => { if(d !== parent) d.classList.remove('open'); });
+        parent.classList.toggle('open');
+      });
+    });
+  }
+});
+
+    displayMessages();
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const author = document.getElementById("author").value.trim();
+      const message = document.getElementById("message").value.trim();
+      if (!author || !message) return;
+      messages.push({ author, message, time: Date.now() });
+      localStorage.setItem("guestbookMessages", JSON.stringify(messages));
+      form.reset();
+      displayMessages();
+    });
+
+    // Pixel counter
+    let counter = 0;
+    const pixelBoxes = document.querySelectorAll("#pixel-counter .pixel-box");
+    function updatePixelCounter(value) {
+      let strVal = value.toString().padStart(6, "0");
+      for (let i = 0; i < 6; i++) pixelBoxes[i].textContent = strVal[i];
+    }
+    updatePixelCounter(counter);
+    document.body.addEventListener("click", () => { counter++; updatePixelCounter(counter); });
+
+    // Arizona time
+    function updateArizonaTime() {
+      const options = { timeZone: 'America/Phoenix', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      document.getElementById("arizona-time").textContent = new Date().toLocaleTimeString('en-US', options);
+    }
+    setInterval(updateArizonaTime, 1000);
+    updateArizonaTime();
+
+    // Dropdown menus
+    document.addEventListener("DOMContentLoaded", function() {
+      const menu = document.querySelector('.sidebar.left .menu');
+      if (menu) {
+        menu.querySelectorAll('.dropdown > a').forEach(drop => {
+          drop.addEventListener('click', function(e) {
+            e.preventDefault();
+            const parent = this.parentElement;
+            menu.querySelectorAll('.dropdown').forEach(d => { if(d !== parent) d.classList.remove('open'); });
+            parent.classList.toggle('open');
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

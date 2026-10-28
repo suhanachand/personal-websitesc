@@ -1,0 +1,488 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Base fonts */
+body {
+  cursor: none;
+}
+
+
+
+/* Custom star follows mouse */
+/* Custom animated star cursor */
+#custom-cursor {
+  position: fixed;
+  width: 30px;
+  height: 30px;
+  background: gold;
+  clip-path: polygon(
+    50% 0%, 61% 35%, 98% 35%, 68% 57%,
+    79% 91%, 50% 70%, 21% 91%, 32% 57%,
+    2% 35%, 39% 35%
+  ); /* star shape */
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: twinkle 1s infinite alternate;
+}
+
+/* Animation to rotate/twinkle */
+@keyframes twinkle {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); opacity: 1; }
+  50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.2); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); opacity: 1; }
+}
+
+body {
+  font-family: 'VT323', monospace;  /* smoother retro font */
+  background-color: #6a0c0c; /* Dark red outer */
+  color: #2e0000;
+  font-size: 18px;   /* increased for readability */
+  line-height: 1.6;
+}
+
+/* Headings use pixel font */
+h1, h2, h3, header h1 {
+  font-family: 'Press Start 2P', cursive;
+  letter-spacing: 1px;
+}
+
+main p,
+main li {
+  font-family: 'VT323', monospace;
+  font-size: 18px;   /* crisp pixel look */
+  line-height: 1.3;
+}
+
+.about-me ul,
+.welcome ul {
+  list-style: none; /* removes bullets if you want clean look */
+  padding-left: 0;
+}
+
+.about-me li, 
+.about-me p {
+  font-size: 16px; /* match the same font size */
+  line-height: 1.5;
+  font-family: 'VT323', monospace; /* or your chosen font */
+}
+
+
+/* Header + footer */
+header, footer {
+  background: #4b0000;
+  color: #fff0f5;
+  text-align: center;
+  padding: 1rem;
+  border: 4px solid #fff0f5;
+}
+
+footer { font-size: 12px; }
+
+/* Layout */
+.container {
+  display: grid;
+  grid-template-columns: 220px 1fr 220px;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: #ffc9d4; /* Baby pink inside */
+  border-left: 6px solid #4b0000;
+  border-right: 6px solid #4b0000;
+}
+
+/* Sidebars */
+.sidebar {
+  background: #fff0f5;
+  padding: 0.8rem;
+  border: 4px solid #4b0000;
+  box-shadow: 4px 4px 0 #4b0000;
+}
+
+.left { grid-column: 1; }
+.right { grid-column: 3; }
+
+/* Main content */
+main {
+  background: #ffe4ea;
+  padding: 1rem;
+  border: 4px solid #4b0000;
+  box-shadow: 4px 4px 0 #4b0000;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* Menu */
+.menu ul { list-style: none; }
+.menu li { margin: 0.7rem 0; }
+
+.menu a {
+  font-family: 'Press Start 2P', cursive; /* menu keeps pixel vibe */
+  font-size: 12px;
+  color: #4b0000;
+  text-decoration: none;
+  background: #ffc9d4;
+  padding: 0.4rem;
+  display: inline-block;
+  border: 2px solid #4b0000;
+  box-shadow: 2px 2px 0 #4b0000;
+}
+.menu a:hover {
+  background: rgb(211, 130, 146);
+  color: #4b0000;
+}
+
+/* Dropdowns */
+.submenu {
+  display: none;
+  margin-top: 0.3rem;
+  margin-left: 1rem;
+}
+.dropdown.open .submenu { display: block; }
+
+/* Widgets */
+.widget {
+  margin-bottom: 1rem;
+  background: #ffe4ea;
+  padding: 0.5rem;
+  border: 3px solid #8b0000;
+  box-shadow: 2px 2px 0 #4b0000;
+  text-align: center;
+}
+
+
+
+
+
+.fact-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centers content horizontally */
+  gap: 0.5rem; /* small gap between box and button */
+}
+
+.fact-display-box {
+  border: 2px dotted #ff69b4; /* pink dotted line */
+  border-radius: 12px;          /* curvy edges */
+  padding: 1rem;
+  margin-top: 0.5rem;
+  background: #fff0f5;          /* soft background */
+  min-width: 250px;
+  text-align: center;
+  font-family: 'VT323', monospace;
+  box-shadow: 2px 2px 0 #ff1493;
+}
+
+.fact-button {
+  pointer-events: auto; /* ensure button receives clicks */
+  z-index: 10;           /* make it above other elements */
+}
+.fact-container {
+  pointer-events: auto;
+}
+#custom-cursor {
+  pointer-events: none; /* this is correct */
+}
+
+/* Hide submenus initially */
+.menu .submenu {
+  display: none;
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+/* Show submenu when parent has "open" class */
+.menu .dropdown.open > .submenu {
+  display: block;
+}
+
+/* Style submenu links */
+.menu .submenu li a {
+  display: block;
+  padding: 0.3rem 1rem;
+  text-decoration: none;
+  color: #4b0000;
+}
+
+.menu .submenu li a:hover {
+  background-color: #ffe4ea;
+  border-radius: 5px;
+}
+
+.sidebar.right .widget.hits-visitors,
+.sidebar.right .widget.clock {
+  background: #fbced4;
+  padding: 1rem;
+  border: 2px dashed #8b0000;
+  border-radius: 15px;
+  box-shadow: 2px 2px 0 #4b0000;
+  text-align: center;
+  font-family: 'Press Start 2P', cursive;
+  margin-bottom: 1rem;
+}
+
+.sidebar.right .widget p {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+
+
+/* Uniform right sidebar widgets */
+.sidebar.right .widget {
+  border: 2px dashed #8b004b; /* cute dashed dark pink border */
+  border-radius: 6px;
+  padding: 0.7rem;
+  margin-bottom: 0.7rem;
+  font-family: 'Press Start 2P', cursive;
+  background: #fbced4; /* light pink background */
+  box-shadow: 2px 2px 0 #4b0000; /* retro pixel shadow */
+  text-align: center;
+}
+
+.sidebar.right .widget h4 {
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+  font-weight: bold;
+}
+
+.sidebar.right .widget p {
+  font-size: 0.7rem;
+  margin: 0.2rem 0;
+}
+
+/* Pixel counter styling */
+.pixel-counter {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 0.3rem 0;
+}
+
+.pixel-box {
+  width: 24px;
+  height: 32px;
+  background: #ffb6c1;
+  color: #8b004b;
+  font-family: 'Press Start 2P', cursive;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  image-rendering: pixelated;
+  border: 2px solid #8b004b;
+  border-radius: 4px;
+  box-shadow: 1px 1px 0 #4b0000;
+}
+
+.favorites-gallery {
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #ffe4ec 0%, #fff8f0 100%);
+  border-radius: 16px;
+  margin: 2rem auto;
+  max-width: 900px;
+  box-shadow: 4px 4px 0 #8b004b;
+}
+
+.favorites-gallery h2 {
+  font-size: 1.6rem;
+  color: #8b004b;
+  margin-bottom: 1.5rem;
+  font-family: 'Press Start 2P', cursive;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.photo {
+  background: #fff;
+  border: 3px solid #ffb6c1;
+  border-radius: 12px;
+  padding: 8px;
+  width: 250px;
+  box-shadow: 3px 3px 0 #8b004b;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.photo:hover {
+  transform: scale(1.05);
+  box-shadow: 5px 5px 0 #4b0000;
+}
+
+.photo img {
+  width: 100%;
+  height: 200px;
+  border-radius: 10px;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.photo p {
+  font-family: 'VT323', monospace;
+  font-size: 1rem;
+  color: #4b0000;
+  margin-top: 8px;
+}
+
+
+/* TV Broadcast / Featured Page Enhancements */
+
+/* Featured Articles */
+.articles { display: flex; flex-direction: column; gap: 1rem; }
+.article {
+  background: #ffe4ea;
+  border: 3px solid #8b0000;
+  border-radius: 12px;
+  padding: 1rem;
+  position: relative;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+.article:hover { animation: tv-glitch 0.3s infinite; }
+
+/* Glitch Animation */
+@keyframes tv-glitch {
+  0% { transform: translate(0,0); opacity: 1; }
+  20% { transform: translate(-2px,2px); opacity: 0.9; }
+  40% { transform: translate(2px,-2px); opacity: 0.8; }
+  60% { transform: translate(-1px,1px); opacity: 0.9; }
+  80% { transform: translate(1px,-1px); opacity: 1; }
+  100% { transform: translate(0,0); opacity: 1; }
+}
+
+/* Channel Buttons */
+.channel-buttons { display: flex; gap: 8px; margin-top: 1rem; }
+.channel-buttons button {
+  font-family: 'Press Start 2P', cursive;
+  background: #ffb6c1; border: 2px solid #8b004b; border-radius: 6px;
+  padding: 6px 10px; cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+.channel-buttons button:hover { transform: scale(1.1); background: #8b004b; color: #fff; }
+
+/* ON AIR Indicator */
+.on-air {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  font-family: 'Press Start 2P', cursive;
+  color: red;
+  animation: blink 1s infinite;
+  z-index: 10000;
+}
+@keyframes blink { 0%,50%,100% { opacity: 1; } 25%,75% { opacity: 0.3; } }
+
+/* TV Ticker */
+.tv-ticker {
+  position: fixed;
+  bottom: 0; left: 0;
+  width: 100%;
+  background: #ffb6c1;
+  color: #4b0000;
+  font-family: 'Press Start 2P', cursive;
+  white-space: nowrap; overflow: hidden;
+  padding: 4px 0;
+}
+.tv-ticker::after {
+  content: attr(data-text);
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll 15s linear infinite;
+}
+@keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+/* Featured articles images uniform size */
+.articles .article img {
+  width: 250px;       /* fixed width for all images */
+  height: 150px;      /* fixed height for all images */
+  border-radius: 8px;
+  object-fit: cover;  /* ensures image fills the box without distortion */
+  display: block;
+  margin-bottom: 8px;
+}
+
+
+.articles .article {
+  display: flex;
+  gap: 15px;          /* space between image and text */
+  align-items: flex-start;
+  background: #ffb6c1;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  color: #4b0000;
+}
+
+.articles .article-content {
+  flex: 1;
+}
+
+/* --- Clubs Page Styling --- */
+.clubs {
+  text-align: center;
+  font-family: 'VT323', monospace;
+  background: #ffe4ea;
+  color: #2d1f18;
+  padding: 30px;
+  min-height: 100vh;
+}
+
+
+.club-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.club-card {
+  perspective: 1000px;
+}
+
+.club-inner {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  cursor: var(--cursor-pointer, pointer);
+}
+
+.club-card:hover .club-inner {
+  transform: rotateY(180deg);
+}
+
+.club-front, .club-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  backface-visibility: hidden;
+  background: #fbced4;
+  border: 2px dashed #3d2b1f;
+  box-shadow: 3px 3px 0 #2d1f18;
+  font-size: 18px;
+  padding: 10px;
+}
+
+.club-front {
+  font-weight: bold;
+}
+
+.club-back {
+  transform: rotateY(180deg);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
